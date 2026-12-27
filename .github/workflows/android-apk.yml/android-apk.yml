@@ -1,6 +1,5 @@
 
-name: Build Qingyasuo APK
-
+name: Build Qingyasuo APK v2
 on:
   push:
     branches: [main]
