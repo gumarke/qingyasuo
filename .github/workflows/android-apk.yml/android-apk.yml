@@ -1,3 +1,4 @@
+
 name: Build Qingyasuo APK
 
 on:
@@ -17,14 +18,12 @@ jobs:
         run: |
           mkdir source
           unzip -q qingyasuo-v2.0-cloud-build.zip -d source
-          SETTINGS_FILE="$(find source -name settings.gradle.kts -print -quit)"
-          if [ -z "$SETTINGS_FILE" ]; then
+          PROJECT_DIR="$(dirname "$(find source -name settings.gradle.kts -print -quit)")"
+          if [ -z "$PROJECT_DIR" ]; then
             echo "找不到 settings.gradle.kts"
             exit 1
           fi
-          PROJECT_DIR="$(cd "$(dirname "$SETTINGS_FILE")" && pwd)"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          echo "PROJECT_DIR=$PROJECT_DIR"
 
       - name: Set up JDK
         uses: actions/setup-java@v4
@@ -36,9 +35,7 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install Android SDK
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -52,5 +49,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: qingyasuo-v2-debug-apk
-          path: ${{ env.PROJECT_DIR }}/**/build/outputs/apk/debug/*.apk
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
