@@ -1,5 +1,5 @@
 
-name: Build Qingyasuo APKv2
+name: Build Qingyasuo APK
 
 on:
   push:
